@@ -1,0 +1,18 @@
+{
+  "name": "final",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export:scene": "\"${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}\" --background --factory-startup --disable-autoexec Final.blend --python-exit-code 1 --python scripts/export-scene.py",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.3.6"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

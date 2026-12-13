@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Life is Boring / Life is Fun</title>
+  </head>
+  <body>
+    <main id="app">
+      <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Couper le son" title="Couper le son" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z" />
+          <path class="sound-toggle__waves" d="M15.5 9a4 4 0 0 1 0 6m2.8-8.8a8 8 0 0 1 0 11.6" />
+          <path class="sound-toggle__mute" d="m16 9 5 6m0-6-5 6" />
+        </svg>
+      </button>
+      <h1 id="scene-title" class="scene-title" lang="en" aria-label="Life is boring">
+        <span class="title-lead" aria-hidden="true">Life is</span>
+        <span class="title-stage" aria-hidden="true"><span class="title-fallback">Boring</span></span>
+      </h1>
+      <div id="viewport"></div>
+      <button id="camera-hint" class="camera-hint" type="button" lang="en" aria-label="Switch view" aria-keyshortcuts="Enter" hidden>
+        <span class="camera-hint__keyboard" aria-hidden="true">Press <kbd>Enter</kbd></span>
+        <span class="camera-hint__touch" aria-hidden="true">Tap to switch</span>
+      </button>
+      <p id="status" role="status">Chargement de la scène 3D…</p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

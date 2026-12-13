@@ -1,0 +1,196 @@
+:root {
+  color: #fff;
+  background: #404040;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+#app {
+  --comic-sky: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(0.375rem, 1.7dvh, 1.5rem);
+  overflow: clip;
+  background: #404040;
+}
+
+#app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--comic-sky);
+  background: linear-gradient(160deg, #70bbd8, #bce7ea 70%, #f5e3c2);
+}
+
+.sound-toggle {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f4f3ef;
+  color: #242424;
+  cursor: pointer;
+}
+
+.sound-toggle:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+
+.sound-toggle svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.sound-toggle__mute,
+.sound-toggle.is-muted .sound-toggle__waves {
+  display: none;
+}
+
+.sound-toggle.is-muted .sound-toggle__mute {
+  display: inline;
+}
+
+.sound-toggle:hover {
+  background: #fff;
+}
+
+.sound-toggle:focus-visible,
+.camera-hint:focus-visible {
+  outline: 2px solid #70bbd8;
+  outline-offset: 3px;
+}
+
+#viewport {
+  --camera-aspect: 1.7777777778;
+  position: relative;
+  overflow: hidden;
+  width: min(94vw, calc(65dvh * var(--camera-aspect)));
+  aspect-ratio: var(--camera-aspect);
+}
+
+#viewport > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.car-horn {
+  position: absolute;
+  width: clamp(1.15rem, 3.2vw, 2.45rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+  filter: drop-shadow(1px 1px 0 #2b233d) drop-shadow(-1px -1px 0 #2b233d);
+}
+
+.car-horn::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask: url('./assets/klaxon.svg') center / contain no-repeat;
+}
+
+.camera-hint {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b8b6b1;
+  color: color-mix(in srgb, #b8b6b1, #525d69 calc(var(--comic-sky) * 100%));
+  font: inherit;
+  font-size: 0.625rem;
+  font-weight: 550;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.camera-hint kbd {
+  margin-inline-start: 0.15rem;
+  font: inherit;
+}
+
+.camera-hint__touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .camera-hint { min-block-size: 2.75rem; }
+  .camera-hint__keyboard { display: none; }
+  .camera-hint__touch { display: inline; }
+}
+
+#status {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+}
+
+.scene-title {
+  --title-delay: 0ms;
+  --title-ink: #271d3c;
+  margin: 0;
+  font: 900 clamp(2.6rem, min(17vw, 17dvh), 10rem) / 0.9 Impact, 'Arial Black', sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.title-lead {
+  display: block;
+  font: 900 0.26em / 1 system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  color: #d3d0ca;
+  animation: 1s lead linear var(--title-delay) both paused;
+}
+
+.title-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(94vw, 69dvh, 37rem);
+  aspect-ratio: 54 / 19;
+  margin-block: -0.16em;
+}
+
+.title-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.has-title-3d .title-fallback {
+  display: none;
+}
+
+@keyframes lead {
+  0%, 27% { transform: none; }
+  45% { color: #d3d0ca; transform: scaleX(0.86); }
+  67% { color: var(--title-ink); transform: translateY(-0.15em) rotate(-5deg) scale(1.13); }
+  87%, 100% { color: var(--title-ink); transform: rotate(-2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-title { --title-delay: 0ms !important; }
+  .scene-title[data-fun='true'] { --title-delay: -1s !important; }
+}
